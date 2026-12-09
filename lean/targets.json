@@ -9,5 +9,36 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-194238-EBB8-LenNoisyMetrologyCatOptimality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $I=\\{0,\\ldots,d-1\\}$ label an orthonormal basis of a single probe, and let $X$ be the set of observed outcomes. With the same classical readout channel applied independently on each of the $N$ probes, define\n$$\nM_x=\\sum_{i\\in I}p(x\\mid i)\\lvert i\\rangle\\langle i\\rvert,\\qquad\nM_{\\mathbf{x}}=M_{x_1}\\otimes\\cdots\\otimes M_{x_N}\\quad(\\mathbf{x}\\in X^N).\n$$\nFor an ordered orthonormal pair $(\\zeta,\\zeta_\\perp)$ in $(\\mathbb{C}^d)^{\\otimes N}$, put $\\xi=(\\zeta+\\zeta_\\perp)/\\sqrt{2}$ and $\\xi_\\perp=(\\zeta-\\zeta_\\perp)/\\sqrt{2}$. Its Fisher-information coefficient is\n$$\n\\gamma(\\zeta,\\zeta_\\perp)=\n\\sum_{\\mathbf{x}\\in X^N}\n\\frac{\\bigl(\\operatorname{Re}\\langle\\xi_\\perp,M_{\\mathbf{x}}\\xi\\rangle\\bigr)^2}\n{\\langle\\xi,M_{\\mathbf{x}}\\xi\\rangle}.\n$$\nFor every $d,N,X,p$ satisfying the assumptions, does there exist a pair of distinct labels $j,k\\in I$ and an angle $\\theta\\in\\mathbb R$ such that the pair\n$$\n\\begin{aligned}\n\\zeta_{\\mathrm{cat}}&=\\cos(\\theta)\\lvert j\\rangle^{\\otimes N}+\\sin(\\theta)\\lvert k\\rangle^{\\otimes N},\\\\\n\\zeta_{\\mathrm{cat},\\perp}&=-\\sin(\\theta)\\lvert j\\rangle^{\\otimes N}+\\cos(\\theta)\\lvert k\\rangle^{\\otimes N}\n\\end{aligned}\n$$\nmaximizes $\\gamma$ over all ordered orthonormal pairs?",
+          "title": "Len–Gefen–Retzker–Kołodyński cat-pair optimality conjecture for full-support noisy readout",
+          "value": "The conjecture asks whether optimizing the exact Fisher-information coefficient at a fixed probe count can be reduced to two single-probe basis labels and one real angle."
+        },
+        "zh": {
+          "statement": "以 $I=\\{0,\\ldots,d-1\\}$ 标记单个探针的一组正交归一基，令 $X$ 为可观测结果集。在 $N$ 个探针上独立施加同一经典读出信道，定义\n$$\nM_x=\\sum_{i\\in I}p(x\\mid i)\\lvert i\\rangle\\langle i\\rvert,\\qquad\nM_{\\mathbf{x}}=M_{x_1}\\otimes\\cdots\\otimes M_{x_N}\\quad(\\mathbf{x}\\in X^N).\n$$\n对 $(\\mathbb{C}^d)^{\\otimes N}$ 中任意有序正交归一态对 $(\\zeta,\\zeta_\\perp)$，令 $\\xi=(\\zeta+\\zeta_\\perp)/\\sqrt{2}$、$\\xi_\\perp=(\\zeta-\\zeta_\\perp)/\\sqrt{2}$。其 Fisher 信息系数为\n$$\n\\gamma(\\zeta,\\zeta_\\perp)=\n\\sum_{\\mathbf{x}\\in X^N}\n\\frac{\\bigl(\\operatorname{Re}\\langle\\xi_\\perp,M_{\\mathbf{x}}\\xi\\rangle\\bigr)^2}\n{\\langle\\xi,M_{\\mathbf{x}}\\xi\\rangle}.\n$$\n对每组满足假设的 $d,N,X,p$，是否存在两个不同的标签 $j,k\\in I$ 及角度 $\\theta\\in\\mathbb R$，使下列猫态对在所有有序正交归一态对中达到 $\\gamma$ 的最大值？\n$$\n\\begin{aligned}\n\\zeta_{\\mathrm{cat}}&=\\cos(\\theta)\\lvert j\\rangle^{\\otimes N}+\\sin(\\theta)\\lvert k\\rangle^{\\otimes N},\\\\\n\\zeta_{\\mathrm{cat},\\perp}&=-\\sin(\\theta)\\lvert j\\rangle^{\\otimes N}+\\cos(\\theta)\\lvert k\\rangle^{\\otimes N}\n\\end{aligned}\n$$",
+          "title": "Len–Gefen–Retzker–Kołodyński 全支撑噪声读出的猫态对最优性猜想",
+          "value": "这一猜想问，在探针个数固定时，精确 Fisher 信息系数的最优化能否化为选取两个单探针基标签和一个实角。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Yink Loong Len",
+          "Tuvia Gefen",
+          "Alex Retzker",
+          "Jan Kołodyński"
+        ],
+        "locator": "Supplement, §F “Proof of Theorem 1 and convergence rate to the perfect QFI”, “A note on optimality”, printed and PDF p. 27, left column, paragraph beginning “In fact this intuition together with some numerical evidence”. Equations (S.53)–(S.54) on p. 25 and (S.59) on p. 26 define the objective and the pair.",
+        "path": "README.md",
+        "prior_credit": "Len, Gefen, Retzker and Kołodyński pose the cat-pair conjecture on p. 27, following their construction for asymptotic convergence in Theorem 1. The fixed TrureTuring declaration NoisyMeasurementCatOptimalityRefutation.result refutes the finite full-support formulation with two three-level probes.",
+        "revision": "4a98f74cb6422c397562494f0d629082326af001",
+        "sha256": "a6022828d0f10a7448a6ac8f96aa9b4e95c9b710528b90c8fd129a4b77f2d15c"
+      },
+      "state": "preparing",
+      "target_digest": "6892e09889340a46fb18de0a9a066d441c089d3ddcc667a547b728c07394f48c"
+    }
+  }
 }
