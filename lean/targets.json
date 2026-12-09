@@ -24,6 +24,30 @@
           "value": "这一猜想问，在探针个数固定时，精确 Fisher 信息系数的最优化能否化为选取两个单探针基标签和一个实角。"
         }
       },
+      "review": {
+        "boundary_cases": "The claim includes d = 2 and N = 1, and it allows singleton outcome sets and input-independent channels. The frozen size bounds exclude d < 2 and N = 0. Strict positivity excludes zero transition entries and guarantees positive denominators.",
+        "correspondence": {
+          "conclusion": "For each channel and each N, the claim asks for distinct j and k and one real θ whose two cat vectors have a gamma value at least as large as the value of every ordered orthonormal pair.",
+          "correspondence": "Fin d relabels the single-probe basis, words Fin N → Fin d index the tensor product, and the diagonal entry is the product of the independent probabilities. The quarter of the squared sum of a matrix element and its conjugate equals the square of its real part.",
+          "definitions": "Page 3 defines single-probe noisy readout as a stochastic map out of a projective basis. Equations (S.53) and (S.54) on p. 25 give the objective and tensor product, and Eq. (S.59) on p. 26 maps the normalized plus and minus vectors to the cat coordinates.",
+          "hypotheses": "The frozen manuscript specifies integer d ≥ 2, integer N ≥ 1, finite outcomes, strictly positive real transition entries, and column sums one. Lean writes these as natural-number bounds, Fintype X, positivity, and normalization for each basis label.",
+          "reviewer": "site-review-0z5h6Bntx9nz75wcOgqtEbItvyUMITYonMzmuQzpS3I",
+          "scope": "The registration states the existence claim on finite full-support channels at fixed N and permits choosing labels after N. The paper states arbitrary classical noise channels and also suggests choosing the labels from one probe. Failure of the recorded existence claim on this subdomain also falsifies those universal formulations. The separate d = 2 question is recorded at p. 27.",
+          "source_statement": "ArXiv:2109.01160v2, Supplement §F, “A note on optimality,” p. 27, left column, conjectures that repeated-label cat pairs can optimize the exact Fisher-information coefficient for independent applications of one classical readout channel."
+        },
+        "dependencies": "The frozen target imports Mathlib for finite sums, matrices, complex conjugation, square roots and trigonometric functions. The separate solution imports pinned TrureTuring and identifies its tensor-product readout with the frozen diagonal readout.",
+        "domains": "The scalar field is complex for state vectors and matrices and real for channel entries, the objective and the rotation angle. Outcome words are indexed by Fin N → X and basis words by Fin N → Fin d.",
+        "evidence": {
+          "audit_sha256": "43d4ee18625f3b1abd962d4b6c5224baa8e50590aeae3a0e0a2c9c9d208056a7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3b4e34ff68a3b1a9edab77727d7eea40f7a075cc7d7c0c183d93644fb5539aa1"
+        },
+        "nonvacuity": "With one observed outcome and p identically one, admissible channels exist for every allowed d and N. The repeated words on two different labels are orthonormal for N ≥ 1, and each unit sum-coordinate vector has positive expectation against every product readout.",
+        "preparer": "site-publication-4a98f74cb6422c397562494f0d629082326af001",
+        "reviewer": "site-review-0z5h6Bntx9nz75wcOgqtEbItvyUMITYonMzmuQzpS3I",
+        "source_sha256": "a6022828d0f10a7448a6ac8f96aa9b4e95c9b710528b90c8fd129a4b77f2d15c",
+        "target_digest": "6892e09889340a46fb18de0a9a066d441c089d3ddcc667a547b728c07394f48c"
+      },
       "source": {
         "authors": [
           "Yink Loong Len",
@@ -37,7 +61,7 @@
         "revision": "4a98f74cb6422c397562494f0d629082326af001",
         "sha256": "a6022828d0f10a7448a6ac8f96aa9b4e95c9b710528b90c8fd129a4b77f2d15c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6892e09889340a46fb18de0a9a066d441c089d3ddcc667a547b728c07394f48c"
     }
   }
