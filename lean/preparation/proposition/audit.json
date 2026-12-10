@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The smallest included cases are d = 2 and N = 1. The column sums rule out the empty outcome type for every admissible dimension.",
+      "clause": "probe-domain",
+      "conclusion": "Fixing values with these size and finiteness constraints gives precisely the probe and outcome domains on which the cat-pair existence is asserted.",
+      "definitions": "A basis label lies in Fin d, and the finite outcome type X is equipped with a Fintype instance for enumeration.",
+      "dependencies": "Mathlib provides the natural numbers, finite types and finite sums over the types used in the channel normalization and objective.",
+      "hypotheses": "The frozen manuscript bounds the integer dimension below by two and the integer probe count below by one. Natural-number bounds encode those same domains.",
+      "nonvacuity": "With d = 2, N = 1 and one outcome of probability one for each label, the size and outcome requirements are simultaneously satisfiable.",
+      "quantifiers": "The target quantifies d and the finite outcome type universally and requires every positive probe count N after the channel is chosen.",
+      "scope_and_credit": "The paper describes d-dimensional probes and independent repeated measurements on pp. 3 and 27. The frozen full-support registration explicitly fixes finite outcomes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Identical columns and singleton outcome sets are admissible. Channels with any zero transition entry fall outside the stated full-support domain.",
+      "clause": "channel-assumptions",
+      "conclusion": "Every product diagonal entry is positive. The expectation in each denominator is a strictly positive real for the unit vector xi.",
+      "definitions": "The transition p x i is a real conditional probability of observing x given i. Finite summation over x uses the Fintype instance.",
+      "dependencies": "The argument uses the finite product of positive real entries and the sum of their positive weights on the squared moduli of a unit vector.",
+      "hypotheses": "Each transition must be strictly positive and each column must sum to one, as stated in the frozen Definitions and assumptions paragraph.",
+      "nonvacuity": "Uniform positive probabilities over any finite nonempty outcome set provide normalized channels, including the case of a single outcome.",
+      "quantifiers": "The channel p is arbitrary, the positivity premise ranges over each x and i, and the sum-to-one premise ranges over each input label i.",
+      "scope_and_credit": "The stochastic orientation is the paper’s observed-given-projective convention on p. 3. Full support is the explicit restriction in the frozen Lean4Human statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For N = 1 the tensor expression reduces to the single-probe operator. For repeated outcomes the factors still depend on their corresponding basis-word labels.",
+      "clause": "independent-readout",
+      "conclusion": "The matrix used in the objective represents M indexed by one outcome word with the tensor factors given by that word’s components.",
+      "definitions": "Matrix.single word word 1 places the coefficient on one product-basis diagonal. The sum of these matrices equals the tensor product of the single-probe diagonal operators.",
+      "dependencies": "The diagonal matrix encoding uses Mathlib finite functions, products, complex scalar multiplication and Matrix.single.",
+      "hypotheses": "A single p is used at every position, and the outcome law is the independent product required by the paper and the frozen statement.",
+      "nonvacuity": "For every admitted channel the diagonal entries are positive, and summing the readout operators over all outcome words gives the identity by column normalization.",
+      "quantifiers": "For each outcome word xs and each basis word, the diagonal coefficient multiplies p at that outcome and label across all probe positions.",
+      "scope_and_credit": "The noisy single-probe projector sum is described on p. 3 and in the conjecture on p. 27. Equation (S.54) specifies the independent product on p. 25.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The normalization uses the fixed positive square root of two for all probe counts and for complex vectors with arbitrary phases.",
+      "clause": "pair-coordinates",
+      "conclusion": "The sum and difference coordinates identify the two unit vectors that enter the matrix elements of the Fisher-information coefficient.",
+      "definitions": "The normalized sum gives xi and the normalized difference gives xi_perp. These invert the transformation of the plus and minus inputs by the global unitary.",
+      "dependencies": "The definitions use complex vector addition, subtraction and scaling by the inverse of the real square root of two cast to the complex numbers.",
+      "hypotheses": "Each original vector has unit norm and the conjugate inner product of the two is zero. These conditions carry over under the normalized change of coordinates.",
+      "nonvacuity": "Any two different product-basis vectors give an orthonormal pair, and their normalized sum and difference give unit vectors.",
+      "quantifiers": "The formulas apply to every ordered pair of orthonormal complex vectors in the full N-probe Hilbert space.",
+      "scope_and_credit": "The normalized plus and minus inputs are defined immediately after Eq. (S.54) on p. 25, and Eq. (S.59) names their images on p. 26.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Vanishing cross matrix elements contribute zero. Identical input columns give zero for all pairs because each product readout is a scalar multiple of the identity.",
+      "clause": "fisher-coefficient",
+      "conclusion": "Taking the real part of each Lean quotient gives the same real Fisher-information coefficient displayed in the frozen manuscript.",
+      "definitions": "If z is the cross matrix element, one quarter of (z + conjugate z) squared is Re(z) squared. The denominator is the expectation in xi, so the quotient is real.",
+      "dependencies": "The formula uses conjugated dot products, matrix-vector multiplication, complex division, real parts and the finite sum over outcome words.",
+      "hypotheses": "Full support makes every product diagonal entry positive, and xi is a unit vector by orthonormality. These facts ensure the denominator is strictly positive.",
+      "nonvacuity": "The objective is defined on a nonempty set of orthonormal pairs and is continuous there. Finite-dimensional compactness gives an attained maximum.",
+      "quantifiers": "The objective adds one term per outcome word and is evaluated on each ordered orthonormal pair via the normalized sum and difference coordinates.",
+      "scope_and_credit": "The coefficient has the form of Eq. (7) and the factors from Eqs. (S.53) and (S.54). The Hellinger expression (S.58) is a bound used in the paper’s convergence argument.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For θ = 0 the vectors are the two repeated-label basis vectors. The rotation also includes arbitrary angles and cases in which sine or cosine vanishes.",
+      "clause": "cat-rotation",
+      "conclusion": "The displayed real rotation produces the two conjectured cat vectors and yields an ordered orthonormal pair for every permitted angle.",
+      "definitions": "basisPower j is the indicator of the constant word with label j. The first coefficients are cos θ and sin θ, and the second coefficients are negative sin θ and cos θ.",
+      "dependencies": "The repeated basis vector is the product of single-site indicators, and real sine and cosine are cast to the complex scalar field.",
+      "hypotheses": "Distinct labels and at least one probe ensure the repeated-label basis words are different and orthonormal before the rotation.",
+      "nonvacuity": "Fin d has distinct labels whenever d ≥ 2. With N ≥ 1, their constant words give two different unit basis vectors and hence an admissible cat pair.",
+      "quantifiers": "After fixing the channel and probe count, the witnesses are two distinct labels j and k and a single real angle shared by both vectors.",
+      "scope_and_credit": "The two rotated cat coordinates are displayed in the p. 27 conjecture paragraph. Its qubit sentence gives a separate restriction to labels zero and one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality and ties are allowed. At the minimum size d = 2 the labels are the two basis labels in either order, and all real angles remain available.",
+      "clause": "global-maximization",
+      "conclusion": "The inequality places the competitor coefficient on the left and the cat coefficient on the right. One cat pair must dominate all admissible competitors.",
+      "definitions": "Each competitor is an ordered pair of complex word-coordinate vectors. Two unit-norm inner products and one zero cross inner product express orthonormality.",
+      "dependencies": "The claim combines gamma, catState and catPerp with real order. The separate negation imports the pinned result through an equality of readout definitions.",
+      "hypotheses": "The dimension and probe bounds, finite outcomes, strict positivity and column normalization are premises for the existence claim.",
+      "nonvacuity": "The cat candidate is itself admissible, so universal domination precisely expresses attainment. Finite dimensions and full support ensure an unconstrained maximum exists.",
+      "quantifiers": "The universal d, X, p and N precede existence of j, k and θ. The universal competitor pair comes after those existential choices.",
+      "scope_and_credit": "The four paper authors pose the cat-family conjecture. The frozen proposition uses existential attainment in the finite full-support domain. TrureTuring supplies the distinct disproof credit.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3b4e34ff68a3b1a9edab77727d7eea40f7a075cc7d7c0c183d93644fb5539aa1",
+  "repository": "lean4human/L4H-20261209-194238-EBB8-LenNoisyMetrologyCatOptimality",
+  "reviewer_operation": "site-review-0z5h6Bntx9nz75wcOgqtEbItvyUMITYonMzmuQzpS3I",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The p. 27 conjecture is audited together with the source definitions on pp. 3–4 and Supplement §F, pp. 25–26. The frozen README and Target account for the finite probe and outcome domains, the normalized positive channel, its independent product, the two coordinates of an ordered orthonormal pair, the exact Fisher coefficient, both repeated-label rotated vectors, and domination of all competitors. The target states the existential finite full-support restriction. Its labels can depend on N, whereas the source also suggests single-probe label selection. The qubit specialization is a separately located question, and the two-qutrit disproof is separately credited to the fixed TrureTuring declaration.",
+  "source_digest": "a6022828d0f10a7448a6ac8f96aa9b4e95c9b710528b90c8fd129a4b77f2d15c",
+  "target_id": "proposition"
+}

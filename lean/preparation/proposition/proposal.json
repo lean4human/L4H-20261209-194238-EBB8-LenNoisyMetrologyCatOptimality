@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The probe dimension $d\\ge 2$ and probe count $N\\ge 1$ are integers. The outcome set $X$ is finite. For every $x\\in X$ and $i\\in I$, $p(x\\mid i)>0$, and for every $i\\in I$, $\\sum_{x\\in X}p(x\\mid i)=1$. This full-support assumption makes every denominator in $\\gamma$ positive for a unit vector $\\xi$.",
+      "id": "probe-domain",
+      "lean_fragment": "  ∀ d : ℕ, 2 ≤ d → ∀ (X : Type) [Fintype X] (p : X → Fin d → ℝ),\n    (∀ x i, 0 < p x i) → (∀ i, ∑ x, p x i = 1) → ∀ N : ℕ, 1 ≤ N →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The probe dimension $d\\ge 2$ and probe count $N\\ge 1$ are integers. The outcome set $X$ is finite. For every $x\\in X$ and $i\\in I$, $p(x\\mid i)>0$, and for every $i\\in I$, $\\sum_{x\\in X}p(x\\mid i)=1$. This full-support assumption makes every denominator in $\\gamma$ positive for a unit vector $\\xi$.",
+      "id": "channel-assumptions",
+      "lean_fragment": "  ∀ d : ℕ, 2 ≤ d → ∀ (X : Type) [Fintype X] (p : X → Fin d → ℝ),\n    (∀ x i, 0 < p x i) → (∀ i, ∑ x, p x i = 1) → ∀ N : ℕ, 1 ≤ N →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $I=\\{0,\\ldots,d-1\\}$ label an orthonormal basis of a single probe, and let $X$ be the set of observed outcomes. With the same classical readout channel applied independently on each of the $N$ probes, define\n$$\nM_x=\\sum_{i\\in I}p(x\\mid i)\\lvert i\\rangle\\langle i\\rvert,\\qquad\nM_{\\mathbf{x}}=M_{x_1}\\otimes\\cdots\\otimes M_{x_N}\\quad(\\mathbf{x}\\in X^N).\n$$",
+      "id": "independent-readout",
+      "lean_fragment": "noncomputable def LenCatOptimality.readout {d N : ℕ} {X : Type*}\n    (p : X → Fin d → ℝ) (xs : Fin N → X) :\n    Matrix (Fin N → Fin d) (Fin N → Fin d) ℂ :=\n  ∑ word : Fin N → Fin d, (∏ l, (p (xs l) (word l) : ℂ)) • Matrix.single word word 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For an ordered orthonormal pair $(\\zeta,\\zeta_\\perp)$ in $(\\mathbb{C}^d)^{\\otimes N}$, put $\\xi=(\\zeta+\\zeta_\\perp)/\\sqrt{2}$ and $\\xi_\\perp=(\\zeta-\\zeta_\\perp)/\\sqrt{2}$. Its Fisher-information coefficient is",
+      "id": "pair-coordinates",
+      "lean_fragment": "    (p : X → Fin d → ℝ) (ζ ζp : (Fin N → Fin d) → ℂ) : ℝ :=\n  let ξ : (Fin N → Fin d) → ℂ := (Real.sqrt 2 : ℂ)⁻¹ • (ζ + ζp)\n  let ξp : (Fin N → Fin d) → ℂ := (Real.sqrt 2 : ℂ)⁻¹ • (ζ - ζp)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\gamma(\\zeta,\\zeta_\\perp)=\n\\sum_{\\mathbf{x}\\in X^N}\n\\frac{\\bigl(\\operatorname{Re}\\langle\\xi_\\perp,M_{\\mathbf{x}}\\xi\\rangle\\bigr)^2}\n{\\langle\\xi,M_{\\mathbf{x}}\\xi\\rangle}.\n$$",
+      "id": "fisher-coefficient",
+      "lean_fragment": "  ∑ xs : Fin N → X,\n    (1 / 4 * (star ξp ⬝ᵥ (LenCatOptimality.readout p xs *ᵥ ξ) +\n        star (star ξp ⬝ᵥ (LenCatOptimality.readout p xs *ᵥ ξ))) ^ 2 /\n      (star ξ ⬝ᵥ (LenCatOptimality.readout p xs *ᵥ ξ))).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $d,N,X,p$ satisfying the assumptions, does there exist a pair of distinct labels $j,k\\in I$ and an angle $\\theta\\in\\mathbb R$ such that the pair\n$$\n\\begin{aligned}\n\\zeta_{\\mathrm{cat}}&=\\cos(\\theta)\\lvert j\\rangle^{\\otimes N}+\\sin(\\theta)\\lvert k\\rangle^{\\otimes N},\\\\\n\\zeta_{\\mathrm{cat},\\perp}&=-\\sin(\\theta)\\lvert j\\rangle^{\\otimes N}+\\cos(\\theta)\\lvert k\\rangle^{\\otimes N}\n\\end{aligned}\n$$",
+      "id": "cat-rotation",
+      "lean_fragment": "noncomputable def LenCatOptimality.basisPower {d N : ℕ} (j : Fin d) :\n    (Fin N → Fin d) → ℂ :=\n  fun word => ∏ l, (Pi.single j 1 : Fin d → ℂ) (word l)\n\nnoncomputable def LenCatOptimality.catState {d N : ℕ} (j k : Fin d) (θ : ℝ) :\n    (Fin N → Fin d) → ℂ :=\n  (Real.cos θ : ℂ) • LenCatOptimality.basisPower j +\n    (Real.sin θ : ℂ) • LenCatOptimality.basisPower k\n\nnoncomputable def LenCatOptimality.catPerp {d N : ℕ} (j k : Fin d) (θ : ℝ) :\n    (Fin N → Fin d) → ℂ :=\n  (-Real.sin θ : ℂ) • LenCatOptimality.basisPower j +\n    (Real.cos θ : ℂ) • LenCatOptimality.basisPower k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $d,N,X,p$ satisfying the assumptions, does there exist a pair of distinct labels $j,k\\in I$ and an angle $\\theta\\in\\mathbb R$ such that the pair\n$$\n\\begin{aligned}\n\\zeta_{\\mathrm{cat}}&=\\cos(\\theta)\\lvert j\\rangle^{\\otimes N}+\\sin(\\theta)\\lvert k\\rangle^{\\otimes N},\\\\\n\\zeta_{\\mathrm{cat},\\perp}&=-\\sin(\\theta)\\lvert j\\rangle^{\\otimes N}+\\cos(\\theta)\\lvert k\\rangle^{\\otimes N}\n\\end{aligned}\n$$\nmaximizes $\\gamma$ over all ordered orthonormal pairs?",
+      "id": "global-maximization",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 2 ≤ d → ∀ (X : Type) [Fintype X] (p : X → Fin d → ℝ),\n    (∀ x i, 0 < p x i) → (∀ i, ∑ x, p x i = 1) → ∀ N : ℕ, 1 ≤ N →\n      ∃ j k : Fin d, j ≠ k ∧ ∃ θ : ℝ, ∀ ζ ζp : (Fin N → Fin d) → ℂ,\n        star ζ ⬝ᵥ ζ = 1 → star ζp ⬝ᵥ ζp = 1 → star ζp ⬝ᵥ ζ = 0 →\n          LenCatOptimality.gamma p ζ ζp ≤\n            LenCatOptimality.gamma p (LenCatOptimality.catState (N := N) j k θ)\n              (LenCatOptimality.catPerp j k θ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4a98f74cb6422c397562494f0d629082326af001",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the finite full-support existence claim using diagonal product readout operators. The separately attributed TrureTuring result supplies a disproof for this domain.",
+      "credit": "Yink Loong Len, Tuvia Gefen, Alex Retzker and Jan Kołodyński pose the conjecture. The fixed TrureTuring declaration NoisyMeasurementCatOptimalityRefutation.result supplies the two-qutrit disproof.",
+      "motivation": "For a fixed probe count, the conjecture would reduce maximization of the exact Fisher-information coefficient over orthonormal pairs to choosing two single-probe labels and one real angle.",
+      "statement": "Let $I=\\{0,\\ldots,d-1\\}$ label an orthonormal basis of a single probe, and let $X$ be the set of observed outcomes. With the same classical readout channel applied independently on each of the $N$ probes, define\n$$\nM_x=\\sum_{i\\in I}p(x\\mid i)\\lvert i\\rangle\\langle i\\rvert,\\qquad\nM_{\\mathbf{x}}=M_{x_1}\\otimes\\cdots\\otimes M_{x_N}\\quad(\\mathbf{x}\\in X^N).\n$$\nFor an ordered orthonormal pair $(\\zeta,\\zeta_\\perp)$ in $(\\mathbb{C}^d)^{\\otimes N}$, put $\\xi=(\\zeta+\\zeta_\\perp)/\\sqrt{2}$ and $\\xi_\\perp=(\\zeta-\\zeta_\\perp)/\\sqrt{2}$. Its Fisher-information coefficient is\n$$\n\\gamma(\\zeta,\\zeta_\\perp)=\n\\sum_{\\mathbf{x}\\in X^N}\n\\frac{\\bigl(\\operatorname{Re}\\langle\\xi_\\perp,M_{\\mathbf{x}}\\xi\\rangle\\bigr)^2}\n{\\langle\\xi,M_{\\mathbf{x}}\\xi\\rangle}.\n$$\nFor every $d,N,X,p$ satisfying the assumptions, does there exist a pair of distinct labels $j,k\\in I$ and an angle $\\theta\\in\\mathbb R$ such that the pair\n$$\n\\begin{aligned}\n\\zeta_{\\mathrm{cat}}&=\\cos(\\theta)\\lvert j\\rangle^{\\otimes N}+\\sin(\\theta)\\lvert k\\rangle^{\\otimes N},\\\\\n\\zeta_{\\mathrm{cat},\\perp}&=-\\sin(\\theta)\\lvert j\\rangle^{\\otimes N}+\\cos(\\theta)\\lvert k\\rangle^{\\otimes N}\n\\end{aligned}\n$$\nmaximizes $\\gamma$ over all ordered orthonormal pairs?",
+      "title": "Len–Gefen–Retzker–Kołodyński cat-pair optimality conjecture for full-support noisy readout"
+    },
+    "zh": {
+      "contribution": "Lean 目标以对角乘积读出算子表述有限全支撑信道上的存在性猜想。另行署名的 TrureTuring 固定声明给出这一范围内的否证。",
+      "credit": "Yink Loong Len、Tuvia Gefen、Alex Retzker 和 Jan Kołodyński 在原文提出猜想。TrureTuring 的固定声明 NoisyMeasurementCatOptimalityRefutation.result 给出双三能级探针反例。",
+      "motivation": "对于固定探针数，若猜想成立，精确 Fisher 信息系数在有序正交归一态对上的最大化可化为选取两个单探针基标签和一个实角。",
+      "statement": "以 $I=\\{0,\\ldots,d-1\\}$ 标记单个探针的一组正交归一基，令 $X$ 为可观测结果集。在 $N$ 个探针上独立施加同一经典读出信道，定义\n$$\nM_x=\\sum_{i\\in I}p(x\\mid i)\\lvert i\\rangle\\langle i\\rvert,\\qquad\nM_{\\mathbf{x}}=M_{x_1}\\otimes\\cdots\\otimes M_{x_N}\\quad(\\mathbf{x}\\in X^N).\n$$\n对 $(\\mathbb{C}^d)^{\\otimes N}$ 中任意有序正交归一态对 $(\\zeta,\\zeta_\\perp)$，令 $\\xi=(\\zeta+\\zeta_\\perp)/\\sqrt{2}$、$\\xi_\\perp=(\\zeta-\\zeta_\\perp)/\\sqrt{2}$。其 Fisher 信息系数为\n$$\n\\gamma(\\zeta,\\zeta_\\perp)=\n\\sum_{\\mathbf{x}\\in X^N}\n\\frac{\\bigl(\\operatorname{Re}\\langle\\xi_\\perp,M_{\\mathbf{x}}\\xi\\rangle\\bigr)^2}\n{\\langle\\xi,M_{\\mathbf{x}}\\xi\\rangle}.\n$$\n对每组满足假设的 $d,N,X,p$，是否存在两个不同的标签 $j,k\\in I$ 及角度 $\\theta\\in\\mathbb R$，使下列猫态对在所有有序正交归一态对中达到 $\\gamma$ 的最大值？\n$$\n\\begin{aligned}\n\\zeta_{\\mathrm{cat}}&=\\cos(\\theta)\\lvert j\\rangle^{\\otimes N}+\\sin(\\theta)\\lvert k\\rangle^{\\otimes N},\\\\\n\\zeta_{\\mathrm{cat},\\perp}&=-\\sin(\\theta)\\lvert j\\rangle^{\\otimes N}+\\cos(\\theta)\\lvert k\\rangle^{\\otimes N}\n\\end{aligned}\n$$",
+      "title": "Len–Gefen–Retzker–Kołodyński 全支撑噪声读出的猫态对最优性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-194238-EBB8-LenNoisyMetrologyCatOptimality",
+  "review_scope": {
+    "boundary_cases": "The claim includes d = 2 and N = 1, and it allows singleton outcome sets and input-independent channels. The frozen size bounds exclude d < 2 and N = 0. Strict positivity excludes zero transition entries and guarantees positive denominators.",
+    "correspondence": {
+      "conclusion": "For each channel and each N, the claim asks for distinct j and k and one real θ whose two cat vectors have a gamma value at least as large as the value of every ordered orthonormal pair.",
+      "correspondence": "Fin d relabels the single-probe basis, words Fin N → Fin d index the tensor product, and the diagonal entry is the product of the independent probabilities. The quarter of the squared sum of a matrix element and its conjugate equals the square of its real part.",
+      "definitions": "Page 3 defines single-probe noisy readout as a stochastic map out of a projective basis. Equations (S.53) and (S.54) on p. 25 give the objective and tensor product, and Eq. (S.59) on p. 26 maps the normalized plus and minus vectors to the cat coordinates.",
+      "hypotheses": "The frozen manuscript specifies integer d ≥ 2, integer N ≥ 1, finite outcomes, strictly positive real transition entries, and column sums one. Lean writes these as natural-number bounds, Fintype X, positivity, and normalization for each basis label.",
+      "reviewer": "site-review-0z5h6Bntx9nz75wcOgqtEbItvyUMITYonMzmuQzpS3I",
+      "scope": "The registration states the existence claim on finite full-support channels at fixed N and permits choosing labels after N. The paper states arbitrary classical noise channels and also suggests choosing the labels from one probe. Failure of the recorded existence claim on this subdomain also falsifies those universal formulations. The separate d = 2 question is recorded at p. 27.",
+      "source_statement": "ArXiv:2109.01160v2, Supplement §F, “A note on optimality,” p. 27, left column, conjectures that repeated-label cat pairs can optimize the exact Fisher-information coefficient for independent applications of one classical readout channel."
+    },
+    "dependencies": "The frozen target imports Mathlib for finite sums, matrices, complex conjugation, square roots and trigonometric functions. The separate solution imports pinned TrureTuring and identifies its tensor-product readout with the frozen diagonal readout.",
+    "domains": "The scalar field is complex for state vectors and matrices and real for channel entries, the objective and the rotation angle. Outcome words are indexed by Fin N → X and basis words by Fin N → Fin d.",
+    "nonvacuity": "With one observed outcome and p identically one, admissible channels exist for every allowed d and N. The repeated words on two different labels are orthonormal for N ≥ 1, and each unit sum-coordinate vector has positive expectation against every product readout.",
+    "preparer": "site-publication-4a98f74cb6422c397562494f0d629082326af001",
+    "reviewer": "site-review-0z5h6Bntx9nz75wcOgqtEbItvyUMITYonMzmuQzpS3I",
+    "source_sha256": "a6022828d0f10a7448a6ac8f96aa9b4e95c9b710528b90c8fd129a4b77f2d15c",
+    "target_digest": "6892e09889340a46fb18de0a9a066d441c089d3ddcc667a547b728c07394f48c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Yink Loong Len",
+      "Tuvia Gefen",
+      "Alex Retzker",
+      "Jan Kołodyński"
+    ],
+    "locator": "Supplement, §F “Proof of Theorem 1 and convergence rate to the perfect QFI”, “A note on optimality”, printed and PDF p. 27, left column, paragraph beginning “In fact this intuition together with some numerical evidence”. Equations (S.53)–(S.54) on p. 25 and (S.59) on p. 26 define the objective and the pair.",
+    "path": "README.md",
+    "prior_credit": "Len, Gefen, Retzker and Kołodyński pose the cat-pair conjecture on p. 27, following their construction for asymptotic convergence in Theorem 1. The fixed TrureTuring declaration NoisyMeasurementCatOptimalityRefutation.result refutes the finite full-support formulation with two three-level probes.",
+    "revision": "4a98f74cb6422c397562494f0d629082326af001",
+    "sha256": "a6022828d0f10a7448a6ac8f96aa9b4e95c9b710528b90c8fd129a4b77f2d15c"
+  },
+  "source_digest": "a6022828d0f10a7448a6ac8f96aa9b4e95c9b710528b90c8fd129a4b77f2d15c",
+  "sources": {
+    "README.md": {
+      "sha256": "a6022828d0f10a7448a6ac8f96aa9b4e95c9b710528b90c8fd129a4b77f2d15c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators Matrix\n\n/-- The product readout operator in the computational word basis. -/\nnoncomputable def LenCatOptimality.readout {d N : ℕ} {X : Type*}\n    (p : X → Fin d → ℝ) (xs : Fin N → X) :\n    Matrix (Fin N → Fin d) (Fin N → Fin d) ℂ :=\n  ∑ word : Fin N → Fin d, (∏ l, (p (xs l) (word l) : ℂ)) • Matrix.single word word 1\n\n/-- The Fisher-information coefficient for the ordered pair of cat-state coordinates. -/\nnoncomputable def LenCatOptimality.gamma {d N : ℕ} {X : Type*} [Fintype X]\n    (p : X → Fin d → ℝ) (ζ ζp : (Fin N → Fin d) → ℂ) : ℝ :=\n  let ξ : (Fin N → Fin d) → ℂ := (Real.sqrt 2 : ℂ)⁻¹ • (ζ + ζp)\n  let ξp : (Fin N → Fin d) → ℂ := (Real.sqrt 2 : ℂ)⁻¹ • (ζ - ζp)\n  ∑ xs : Fin N → X,\n    (1 / 4 * (star ξp ⬝ᵥ (LenCatOptimality.readout p xs *ᵥ ξ) +\n        star (star ξp ⬝ᵥ (LenCatOptimality.readout p xs *ᵥ ξ))) ^ 2 /\n      (star ξ ⬝ᵥ (LenCatOptimality.readout p xs *ᵥ ξ))).re\n\n/-- The repeated computational basis vector |j⟩^{⊗N}. -/\nnoncomputable def LenCatOptimality.basisPower {d N : ℕ} (j : Fin d) :\n    (Fin N → Fin d) → ℂ :=\n  fun word => ∏ l, (Pi.single j 1 : Fin d → ℂ) (word l)\n\nnoncomputable def LenCatOptimality.catState {d N : ℕ} (j k : Fin d) (θ : ℝ) :\n    (Fin N → Fin d) → ℂ :=\n  (Real.cos θ : ℂ) • LenCatOptimality.basisPower j +\n    (Real.sin θ : ℂ) • LenCatOptimality.basisPower k\n\nnoncomputable def LenCatOptimality.catPerp {d N : ℕ} (j k : Fin d) (θ : ℝ) :\n    (Fin N → Fin d) → ℂ :=\n  (-Real.sin θ : ℂ) • LenCatOptimality.basisPower j +\n    (Real.cos θ : ℂ) • LenCatOptimality.basisPower k\n\n/-- The p. 27 cat-pair conjecture for finite, strictly positive readout channels. -/\ndef wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 2 ≤ d → ∀ (X : Type) [Fintype X] (p : X → Fin d → ℝ),\n    (∀ x i, 0 < p x i) → (∀ i, ∑ x, p x i = 1) → ∀ N : ℕ, 1 ≤ N →\n      ∃ j k : Fin d, j ≠ k ∧ ∃ θ : ℝ, ∀ ζ ζp : (Fin N → Fin d) → ℂ,\n        star ζ ⬝ᵥ ζ = 1 → star ζp ⬝ᵥ ζp = 1 → star ζp ⬝ᵥ ζ = 0 →\n          LenCatOptimality.gamma p ζ ζp ≤\n            LenCatOptimality.gamma p (LenCatOptimality.catState (N := N) j k θ)\n              (LenCatOptimality.catPerp j k θ)\n",
+    "state": "preparing",
+    "target_digest": "6892e09889340a46fb18de0a9a066d441c089d3ddcc667a547b728c07394f48c"
+  },
+  "target_id": "proposition"
+}
