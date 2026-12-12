@@ -25,9 +25,20 @@ private theorem lenCatGamma_eq {d N : ℕ} {X : Type*} [Fintype X]
     lenCatReadout_eq]
 
 theorem wishpool_disproof : ¬ wishpool_target_prop := by
-  simpa only [wishpool_target_prop, NoisyMeasurementCatOptimalityRefutation.claim,
-    lenCatGamma_eq, LenCatOptimality.catState, LenCatOptimality.catPerp,
-    LenCatOptimality.basisPower, NoisyMeasurementCatOptimalityRefutation.catState,
-    NoisyMeasurementCatOptimalityRefutation.catPerp,
-    NoisyMeasurementCatOptimalityRefutation.basisPower]
-    using NoisyMeasurementCatOptimalityRefutation.result
+  intro htarget
+  refine NoisyMeasurementCatOptimalityRefutation.result ?_
+  unfold NoisyMeasurementCatOptimalityRefutation.claim
+  unfold wishpool_target_prop at htarget
+  intro d hd X inst p hpos hnorm N hN
+  obtain ⟨j, k, hjk, θ, hmax⟩ := @htarget d hd X inst p hpos hnorm N hN
+  refine ⟨j, k, hjk, θ, ?_⟩
+  intro ζ ζp hζ hζp horth
+  calc
+    NoisyMeasurementCatOptimalityRefutation.gamma p ζ ζp =
+        LenCatOptimality.gamma p ζ ζp := lenCatGamma_eq p ζ ζp
+    _ ≤ LenCatOptimality.gamma p (LenCatOptimality.catState (N := N) j k θ)
+        (LenCatOptimality.catPerp j k θ) := hmax ζ ζp hζ hζp horth
+    _ = NoisyMeasurementCatOptimalityRefutation.gamma p
+        (NoisyMeasurementCatOptimalityRefutation.catState (N := N) j k θ)
+        (NoisyMeasurementCatOptimalityRefutation.catPerp j k θ) := by
+      rw [lenCatGamma_eq] <;> rfl
